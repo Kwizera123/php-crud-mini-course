@@ -1,13 +1,14 @@
-body {
+bodyi {
   --bs-body-font-family: var(--bs-font-monospace);
   --bs-body-line-height: 1.4;
   --bs-body-bg: var(--bs-gray-100);
 }
 
-.table {
+.tablek {
   --bs-table-color: var(--bs-gray-600);
   --bs-table-bg: var(--bs-gray-100);
   --bs-table-border-color: transparent;
+
 }
 form{
     display: inline-block;

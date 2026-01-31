@@ -35,5 +35,39 @@ public function insertFormData(string $firstname, string $lastname, string $emai
       ]);
     }
 
+    public function getAllData(){
+      $sql = "SELECT * FROM formInputs";
+      $stmt = $this->conn->prepare($sql);
+      $stmt->execute();
+      return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function deleteRowById(int $id): bool {
+      $sql = "DELETE FROM formInputs WHERE id = :id";
+      $stmt = $this->conn->prepare($sql);
+      return $stmt->execute([':id' => $id]);
+    }
+
+    public function updateData($id, $firstname, $lastname, $email){
+      $sql = "
+      UPDATE formInputs 
+      SET firstname = :firstname, lastname = :lastname, email = :email 
+      WHERE id = :id
+      ";
+      $stmt = $this->conn->prepare($sql);
+      return $stmt->execute([
+          ':firstname' => $firstname,
+          ':lastname' => $lastname,
+          ':email' => $email,
+          ':id' => $id
+      ]);
+    }
+
+    public function find(int $id){
+      $sql = "SELECT * FROM formInputs WHERE id = :id";
+      $stmt = $this->conn->prepare($sql);
+      $stmt->execute([':id' => $id]);
+      return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
   
 }
